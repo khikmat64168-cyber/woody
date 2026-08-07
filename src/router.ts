@@ -6,8 +6,8 @@ const router = express.Router();
 
 router.get('/', clientController.goHome);
 
-router.get('/login', clientController.getLogin);
+router.get('/login', clientController.Login);
 
-router.get('/signup', clientController.getSignup);
+router.get('/signup', clientController.Signup);
 
 export default router;

@@ -2,7 +2,6 @@ import mongoose, { Schema } from 'mongoose';
 import {
   ProductCategory,
   ProductCollection,
-  ProductType,
   ProductVolumeSize,
   ProductStatus,
 } from '../libs/enums/product.enum';
@@ -34,12 +33,6 @@ const productSchema = new Schema(
     productLeftCount: {
       type: Number,
       required: true,
-    },
-
-    productType: {
-      type: String,
-      enum: ProductType,
-      default: '',
     },
 
     productWeight: {

@@ -7,7 +7,7 @@ import {
   OrderInquiry,
   OrderItemInput,
   OrderUpdateInput,
-} from '../libs/types/order';
+} from '../libs/enums/order.enum';
 import { shapeIntoMongooseObjectId } from '../libs/types/config';
 import Errors, { HttpCode, Message } from '../libs/types/Errors';
 import { ObjectId } from 'mongoose';
@@ -29,7 +29,7 @@ class OrderService {
     member: Member,
     input: OrderItemInput[],
   ): Promise<Order> {
-    const memberId = shapeIntoMongooseObjectId(member._id);
+    const clientId = shapeIntoMongooseObjectId(member._id);
     const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
       return accumulator + item.itemPrice * item.itemQuantity;
     }, 0);
@@ -39,7 +39,7 @@ class OrderService {
       const newOrder: Order = await this.orderModel.create({
         orderTotal: amount + delivery,
         orderDelivery: delivery,
-        memberId: memberId,
+        clientId: clientId,
       });
 
       const orderId = newOrder._id;
@@ -111,14 +111,14 @@ class OrderService {
     member: Member,
     input: OrderUpdateInput,
   ): Promise<Order> {
-    const memberId = shapeIntoMongooseObjectId(member._id),
+    const clientId = shapeIntoMongooseObjectId(member._id),
       orderId = shapeIntoMongooseObjectId(input.orderId),
       orderStatus = input.orderStatus;
 
     const result = await this.orderModel
       .findOneAndUpdate(
         {
-          memberId: memberId,
+          clientId: clientId,
           _id: orderId,
         },
         { orderStatus: orderStatus },
