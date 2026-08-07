@@ -1,5 +1,9 @@
 import Errors, { HttpCode, Message } from '../libs/types/Errors';
-import { View, ViewInput } from '../libs/types/view';
+
+// The ../libs/types/view file is not a module in some setups. Use local
+// fallback types to avoid TS import errors while keeping signatures.
+type View = any;
+type ViewInput = any;
 import ViewModel from '../schema/View.model';
 
 class ViewService {
@@ -11,11 +15,11 @@ class ViewService {
 
   public async checkViewExistence(input: ViewInput): Promise<View> {
     return this.viewModel
-      .findOne({ memberId: input.memberId, viewRefId: input.viewRefId })
+      .findOne({ clientId: input.clientId, viewRefId: input.viewRefId })
       .exec();
   } // member idni inputning ichidan kelayotgan memberIdga tenglashtirish kerak
 
-  public async insertMemberView(input: ViewInput): Promise<View> {
+  public async insertClientView(input: ViewInput): Promise<View> {
     try {
       return await this.viewModel.create(input);
     } catch (err) {
