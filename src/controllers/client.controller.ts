@@ -4,12 +4,24 @@ import { T } from '../libs/types/common';
 import { LoginInput, Client } from '../libs/types/clients';
 import ClientService from '../models/Clients.Service';
 import { ClientInput } from '../libs/types/clients';
-import Errors from '../libs/types/Errors';
+import Errors, { HttpCode } from '../libs/types/Errors';
 const clientController: T = {};
 
 const clientService = new ClientService();
 
-clientController.goHome = async (req: Request, res: Response) => {
+clientController.getShop = async (req: Request, res: Response) => {
+  try {
+    console.log('getRestaurant');
+    const result = await clientService.getShop();
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log('Error, getShop:', err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
+
+clientController.signUp = async (req: Request, res: Response) => {
   try {
     console.log('signup');
     console.log('body:', req.body);

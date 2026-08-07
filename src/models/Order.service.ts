@@ -1,35 +1,34 @@
 import OrderItemModel from '../schema/OrderItem.model';
-
 import OrderModel from '../schema/Order.model';
-import { Member } from '../libs/types/members';
+import { Client } from '../libs/types/clients';
 import {
   Order,
   OrderInquiry,
   OrderItemInput,
   OrderUpdateInput,
-} from '../libs/enums/order.enum';
+} from '../libs/types/order';
 import { shapeIntoMongooseObjectId } from '../libs/types/config';
 import Errors, { HttpCode, Message } from '../libs/types/Errors';
 import { ObjectId } from 'mongoose';
-import { OrderStatus } from '../libs/types/enums/order.enum';
-import MemberService from './Member.service';
+import { OrderStatus } from '../libs/enums/order.enum';
+import ClientService from './Clients.Service';
 
 class OrderService {
   private readonly orderModel;
   private readonly orderItemModel;
-  private readonly memberService;
+  private readonly clientService;
 
   constructor() {
     this.orderModel = OrderModel;
     this.orderItemModel = OrderItemModel;
-    this.memberService = new MemberService();
+    this.clientService = new ClientService();
   }
 
   public async createOrder(
-    member: Member,
+    client: Client,
     input: OrderItemInput[],
   ): Promise<Order> {
-    const clientId = shapeIntoMongooseObjectId(member._id);
+    const clientId = shapeIntoMongooseObjectId(client._id);
     const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
       return accumulator + item.itemPrice * item.itemQuantity;
     }, 0);
@@ -73,11 +72,11 @@ class OrderService {
   }
 
   public async getMyOrders(
-    member: Member,
+    client: Client,
     inquiry: OrderInquiry,
   ): Promise<Order[]> {
-    const memberId = shapeIntoMongooseObjectId(member._id);
-    const matches = { memberId: memberId, orderStatus: inquiry.orderStatus };
+    const clientId = shapeIntoMongooseObjectId(client._id);
+    const matches = { clientId: clientId, orderStatus: inquiry.orderStatus };
 
     const result = await this.orderModel
       .aggregate([
@@ -88,7 +87,7 @@ class OrderService {
         {
           $lookup: {
             from: 'orderItems',
-            localField: '_id', //order dagi _id va orderItems ichidagi  orderId birhil bo'ladigan holatni topib berib malumotni orderItems nomi ostida saqlab bersin
+            localField: '_id', //order dagi _id va orderItems ichidagi orderId birhil bo'ladigan holatni topib berib malumotni orderItems nomi ostida saqlab bersin
             foreignField: 'orderId',
             as: 'orderItems',
           },
@@ -108,10 +107,10 @@ class OrderService {
   }
 
   public async updateOrder(
-    member: Member,
+    client: Client,
     input: OrderUpdateInput,
   ): Promise<Order> {
-    const clientId = shapeIntoMongooseObjectId(member._id),
+    const clientId = shapeIntoMongooseObjectId(client._id),
       orderId = shapeIntoMongooseObjectId(input.orderId),
       orderStatus = input.orderStatus;
 
@@ -131,7 +130,7 @@ class OrderService {
     //orderStatus PAUSE => PROCESS give 1 point
 
     if (orderStatus === OrderStatus.PROCESS) {
-      await this.memberService.addUserPoint(member, +1);
+      await this.clientService.addUserPoint(client, +1);
     }
 
     return result;
