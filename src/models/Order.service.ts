@@ -130,7 +130,7 @@ class OrderService {
     //orderStatus PAUSE => PROCESS give 1 point
 
     if (orderStatus === OrderStatus.PROCESS) {
-      await this.clientService.addUserPoint(client, +1);
+      await this.clientService.addClientPoint(client, +1);
     }
 
     return result;

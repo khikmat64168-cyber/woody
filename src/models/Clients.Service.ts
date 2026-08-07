@@ -12,6 +12,9 @@ import * as bcrypt from 'bcryptjs';
 import { shapeIntoMongooseObjectId } from '../libs/types/config';
 
 class ClientService {
+  addUserPoint(client: Client, arg1: number) {
+    throw new Error('Method not implemented.');
+  }
   private readonly clientModel;
 
   constructor() {
@@ -31,49 +34,44 @@ class ClientService {
   }
 
   public async login(input: LoginInput): Promise<Client> {
-    // #define — #call: restaurant.controller.ts login metodida chaqiriladi
-    //TODO: Consider Member status later
-    const member = await this.clientModel
+    //TODO: Consider Client status later
+    const client = await this.clientModel
       .findOne(
-        // #call — Member.model.ts (MongoDB) ga so'rov yuboradi
         {
-          memberNick: input.clientNick,
-          memberStatus: { $ne: ClientStatus.DELETED },
+          clientNick: input.clientNick,
+          clientStatus: { $ne: ClientStatus.DELETED },
         },
-        { clientPassword: 1, memberNick: 1, memberStatus: 1 }, // memberStatus ham qaytarilishi shart (blok tekshiruvi uchun)
+        { clientPassword: 1, clientNick: 1, clientStatus: 1 },
       )
       .exec();
 
-    if (!member)
-      throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK); // #call — Errors.ts dan
-    else if (member.memberStatus === ClientStatus.BLOCKED) {
+    if (!client) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
+    else if (client.clientStatus === ClientStatus.BLOCKED) {
       throw new Errors(HttpCode.FORBIDDEN, Message.BLOCKED_USER);
     }
 
-    console.log('member:', member);
+    console.log('client:', client);
 
     const isMatch = await bcrypt.compare(
-      // #call — bcryptjs kutubxonasidan
       input.clientPassword,
-      member.clientPassword,
+      client.clientPassword,
     );
     console.log('isMatch:', isMatch);
 
     if (!isMatch)
-      throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD); // #call — Errors.ts dan
+      throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
 
-    return await this.clientModel.findById(member._id).lean().exec(); // #call — Member.model.ts (MongoDB)
+    return await this.clientModel.findById(client._id).lean().exec();
   }
 
   public async signUp(input: ClientInput): Promise<Client> {
-    // #define — #call: restaurant.controller.ts signup metodida chaqiriladi
     const salt = await bcrypt.genSalt();
     input.clientPassword = await bcrypt.hash(input.clientPassword, salt);
     try {
       const result = await this.clientModel.create(input);
       console.log('Passed here');
 
-      result.memberPassword = '';
+      result.clientPassword = '';
       return result.toJSON();
     } catch (err) {
       console.error('Error, model:signup', err);
@@ -81,39 +79,38 @@ class ClientService {
     }
   }
 
-  public async getAllMembers(member: Client): Promise<Client> {
-    const memberId = shapeIntoMongooseObjectId(member._id);
+  public async getClientDetail(client: Client): Promise<Client> {
+    const clientId = shapeIntoMongooseObjectId(client._id);
     const result = await this.clientModel
-      .findOne({ _id: memberId, memberStatus: ClientStatus.ACTIVE })
+      .findOne({ _id: clientId, clientStatus: ClientStatus.ACTIVE })
       .exec();
     if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
     return result;
   }
 
-  public async updateMember(
-    memmber: Client,
+  public async updateClient(
+    client: Client,
     input: ClientUpdateInput,
   ): Promise<Client> {
-    const memberId = shapeIntoMongooseObjectId(memmber._id);
+    const clientId = shapeIntoMongooseObjectId(client._id);
     const result = await this.clientModel
-      .findOneAndUpdate({ _id: memberId }, input, { new: true })
+      .findOneAndUpdate({ _id: clientId }, input, { new: true })
       .exec();
-    return result;
     if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
     return result;
   }
 
   public async getTopUsers(): Promise<Client[]> {
     const result = await this.clientModel
-      .find({ clientStatus: ClientStatus.ACTIVE, memberPoints: { $gt: 1 } })
-      .sort({ memberPoints: +1 })
+      .find({ clientStatus: ClientStatus.ACTIVE, clientPoints: { $gt: 1 } })
+      .sort({ clientPoints: -1 })
       .limit(4)
       .exec();
     return result;
   }
 
-  public async addClientPoint(member: Client, point: number): Promise<Client> {
-    const clientId = shapeIntoMongooseObjectId(member._id);
+  public async addClientPoint(client: Client, point: number): Promise<Client> {
+    const clientId = shapeIntoMongooseObjectId(client._id);
 
     return await this.clientModel
       .findOneAndUpdate(
@@ -147,13 +144,10 @@ class ClientService {
       const result = await this.clientModel.create(input);
       console.log('Passed here');
 
-      // const tempResult = new this.memberModel(input);
-      // const result = await tempResult.save();
-
-      result.clientPassword = ''; // parol response ga chiqmasin deb tozalanadi
+      result.clientPassword = '';
       return result;
     } catch (err) {
-      throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED); // #call — Errors.ts dan
+      throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
   }
 
@@ -163,7 +157,6 @@ class ClientService {
         { clientNick: input.clientNick },
         { clientPassword: 1, clientNick: 1 },
       )
-
       .exec();
     if (!client) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
 
@@ -187,6 +180,7 @@ class ClientService {
     if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
     return result;
   }
+
   public async updateChosenUser(input: ClientUpdateInput): Promise<Client> {
     input._id = shapeIntoMongooseObjectId(input._id);
     const result = await this.clientModel

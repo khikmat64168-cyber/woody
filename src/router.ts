@@ -1,13 +1,13 @@
 import express from 'express';
-// import uploader from './libs/types/utils/uploader';
+import uploader from './libs/utils/uploader';
 import clientController from './controllers/client.controller';
 import productController from './controllers/product.controller';
-import orderController from './controllers/order.controller';
+import orderController from './controllers/product.controller';
 
 const router = express.Router();
 
 router.get('/client/shop', clientController.getShop);
-router.post('/client/signUp', clientController.signup);
+router.post('/client/signUp', clientController.signUp);
 router.post('/client/login', clientController.login);
 
 router.post(

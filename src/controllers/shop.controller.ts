@@ -9,7 +9,6 @@ const shopController: T = {};
 shopController.goHome = (req: Request, res: Response) => {
   try {
     res.render('home');
-    //response turlari : send , json , render , redirect ,  end
   } catch (err) {
     console.log('Error. goHome:', err);
   }
@@ -62,7 +61,6 @@ shopController.processSignup = async (req: Request, res: Response) => {
   } catch (err) {
     console.log('Error. processSignup:', err);
     res.send(err);
-    // res.status(500).json({ message: 'Server error', error: err });
   }
 };
 
