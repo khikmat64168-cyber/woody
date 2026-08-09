@@ -1,60 +1,56 @@
 import express from 'express';
 import shopController from './controllers/shop.controller';
-
-// import productController from './controllers/product.controller';
-// import makeUploader from './libs/types/utils/uploader';
+import productController from './controllers/product.controller';
+import makeUploader from './libs/utils/uploader';
 
 const routerAdmin = express.Router();
 
 /****************** SHOP   ********************/
 
+/** Shop / Admin Routes */
 routerAdmin.get('/', shopController.goHome);
+routerAdmin.get('/signup', shopController.getSignup);
+routerAdmin.post(
+  '/signup',
+  makeUploader('members').array('clientImage', 1),
+  shopController.processSignup,
+);
 
-routerAdmin.get('/signUp', shopController.getSignup);
-// .post('/signup', makeUploader('members').any(), shopController.processSignup);
-
-routerAdmin
-  .get('/login', shopController.getLogin)
-  .post('/login', shopController.processLogin);
-
+routerAdmin.get('/login', shopController.getLogin);
+routerAdmin.post('/login', shopController.processLogin);
 routerAdmin.get('/logout', shopController.logout);
-
 routerAdmin.get('/check-me', shopController.checkAuthSession);
 
-/** Product   */
+/** User Management Routes */
+routerAdmin.get(
+  '/user/all',
+  shopController.verifyShop,
+  shopController.getUsers,
+);
+routerAdmin.post(
+  '/user/edit',
+  shopController.verifyShop,
+  shopController.updateChosenUser,
+);
 
+/** Product Routes */
 routerAdmin.get(
   '/product/all',
-  shopController.verifyRestaurant,
-  // productController.getAllProducts,
+  shopController.verifyShop,
+  productController.getAllProducts,
 );
 
 routerAdmin.post(
   '/product/create',
-  shopController.verifyRestaurant,
-  // uploadProductImage.single('productImage'),
-  // makeUploader('products').any(),
-  // productController.createNewProduct,
+  shopController.verifyShop,
+  makeUploader('products').array('productImages', 5),
+  productController.createNewProduct,
 );
 
 routerAdmin.post(
   '/product/:id',
-  shopController.verifyRestaurant,
-  // makeUploader('products').any(),
-  // shopController.updateChosenProduct,
-);
-
-/** User */
-routerAdmin.get(
-  '/user/all',
-  shopController.verifyRestaurant,
-  shopController.getUsers,
-);
-
-routerAdmin.post(
-  '/user/edit',
-  shopController.verifyRestaurant,
-  shopController.updateChosenUser,
+  shopController.verifyShop,
+  productController.updateChosenProduct,
 );
 
 export default routerAdmin;

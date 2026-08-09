@@ -147,6 +147,7 @@ class ClientService {
       result.clientPassword = '';
       return result;
     } catch (err) {
+      console.error('DATABASE ERROR:', err);
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
   }

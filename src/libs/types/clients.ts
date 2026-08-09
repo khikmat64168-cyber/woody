@@ -13,15 +13,15 @@
 // If @types/mongodb is not installed, fall back to any to avoid TS errors.
 // When @types/mongodb is available, replace this with: import { ObjectId } from 'mongodb';
 type ObjectId = any;
+import { Session } from 'express-session';
 import { ClientType, ClientStatus, ClientGender } from '../enums/client.enum';
 import { Request } from 'express';
-// import { Session } from 'express-session';
 
-// declare module 'express-session' {
-//   interface SessionData {
-//     client: Client;
-//   }
-// }
+declare module 'express-session' {
+  interface SessionData {
+    client: Client;
+  }
+}
 
 export interface Client {
   // #define — Member.service.ts, restaurant.controller.ts, members.ts da ishlatiladi
@@ -74,13 +74,13 @@ export interface ClientUpdateInput {
 export interface AdminRequest extends Request {
   // #define — controller larda req tipi sifatida ishlatiladi
   client: Client;
-  // session: Session & { client: Client };
-  // file: Express.Multer.File;
-  // files: Express.Multer.File[];
+  session: Session & { client: Client };
+  file: Express.Multer.File;
+  files: Express.Multer.File[];
 }
 
 export interface ExtendedRequest extends Request {
   client: Client;
-  // file: Express.Multer.File;
-  // files: Express.Multer.File[];
+  file: Express.Multer.File;
+  files: Express.Multer.File[];
 }

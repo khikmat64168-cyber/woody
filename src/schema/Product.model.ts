@@ -44,7 +44,7 @@ const productSchema = new Schema(
     },
 
     productVolumeSize: {
-      type: Number,
+      type: String,
       enum: ProductVolumeSize,
       default: ProductVolumeSize.SMALL,
     },

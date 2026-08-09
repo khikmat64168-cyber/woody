@@ -2,12 +2,13 @@ import express from 'express';
 import uploader from './libs/utils/uploader';
 import clientController from './controllers/client.controller';
 import productController from './controllers/product.controller';
-import orderController from './controllers/product.controller';
+import orderController from './controllers/order.controller';
 
 const router = express.Router();
 
-router.get('/client/shop', clientController.getShop);
-router.post('/client/signUp', clientController.signUp);
+/** Client Routes */
+router.get('/client/restaurant', clientController.getRestaurant);
+router.post('/client/signup', clientController.signup);
 router.post('/client/login', clientController.login);
 
 router.post(
@@ -31,6 +32,7 @@ router.post(
 
 router.get('/client/top-users', clientController.getTopUsers);
 
+/** Product Routes */
 router.get('/product/all', productController.getProducts);
 router.get(
   '/product/:id',
@@ -38,6 +40,7 @@ router.get(
   productController.getProduct,
 );
 
+/** Order Routes */
 router.post(
   '/order/create',
   clientController.verifyAuth,

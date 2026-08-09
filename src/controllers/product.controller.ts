@@ -1,62 +1,118 @@
+import { Request, Response } from 'express';
+import Errors, { HttpCode, Message } from '../libs/types/Errors';
 import { T } from '../libs/types/common';
-import { OrderStatus } from '../libs/enums/order.enum';
-import Errors, { HttpCode } from '../libs/types/Errors';
-import { ExtendedRequest } from '../libs/types/clients';
-import { Response } from 'express';
-import OrderService from '../models/Order.service';
-import { OrderInquiry, OrderUpdateInput } from '../libs/types/order';
+import ProductService from '../models/Product.service';
+import { AdminRequest, ExtendedRequest } from '../libs/types/clients';
+import { ProductInput, ProductInquery } from '../libs/types/product';
+import { ProductCollection } from '../libs/enums/product.enum';
 
-const orderService = new OrderService();
+const productService = new ProductService();
+const productController: T = {};
 
-const orderController: T = {};
-
-orderController.updateOrder = async (req: ExtendedRequest, res: Response) => {
+productController.getProducts = async (req: Request, res: Response) => {
   try {
-    console.log('updateOrder');
+    console.log('getProducts');
 
-    const input: OrderUpdateInput = req.body;
-    console.log('input:', input);
-    const result = await orderService.updateOrder(req.client, input);
+    const { page, limit, order, productCollection, search } = req.query;
 
-    res.status(HttpCode.CREATED).json(result);
-  } catch (err) {
-    console.log('Error , updateorder', err);
-    if (err instanceof Errors) res.status(err.code).json(err);
-    else res.status(Errors.standard.code).json(Errors.standard);
-  }
-};
-
-orderController.createOrder = async (req: ExtendedRequest, res: Response) => {
-  try {
-    console.log('createOrder');
-    const result = await orderService.createOrder(req.client, req.body);
-
-    res.status(HttpCode.CREATED).json(result);
-  } catch (err) {
-    console.log('Error , createOrder', err);
-    if (err instanceof Errors) res.status(err.code).json(err);
-    else res.status(Errors.standard.code).json(Errors.standard);
-  }
-};
-
-orderController.getMyOrders = async (req: ExtendedRequest, res: Response) => {
-  try {
-    console.log('getMyOrders');
-    const { page, limit, orderStatus } = req.query;
-    const inquiry: OrderInquiry = {
+    const inquery: ProductInquery = {
+      order: String(order),
       page: Number(page),
       limit: Number(limit),
-      orderStatus: orderStatus as OrderStatus,
     };
-    console.log('inquiry:', inquiry);
+    if (productCollection)
+      inquery.productCollection = productCollection as ProductCollection;
+    if (search) inquery.search = String(search);
 
-    const result = await orderService.getMyOrders(req.client, inquiry);
-    res.status(HttpCode.CREATED).json({ data: result });
+    const result = await productService.getProducts(inquery);
+
+    res.status(HttpCode.OK).json(result);
   } catch (err) {
-    console.log('Error , getMyOrders', err);
+    console.log('Error, getProducts:', err);
     if (err instanceof Errors) res.status(err.code).json(err);
     else res.status(Errors.standard.code).json(Errors.standard);
   }
 };
 
-export default orderController;
+productController.getProduct = async (req: ExtendedRequest, res: Response) => {
+  try {
+    console.log('getProduct');
+    const { id } = req.params;
+    console.log('req.client:', req.client);
+
+    const clientId = req.client?._id ?? null;
+    const result = await productService.getProduct(clientId, String(id));
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log('Error, getProduct:', err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
+
+productController.getAllProducts = async (req: Request, res: Response) => {
+  try {
+    console.log('getAllProducts');
+    const data = await productService.getAllProducts();
+    console.log('data:', data);
+
+    res.render('products', { products: data });
+  } catch (err) {
+    console.log('Error, getAllProducts:', err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
+
+productController.createNewProduct = async (
+  req: AdminRequest,
+  res: Response,
+) => {
+  try {
+    console.log('createNewProduct');
+    console.log('req.files:', req.files);
+
+    const files = Array.isArray(req.files) ? req.files : [];
+    if (!files.length)
+      throw new Errors(HttpCode.INTERNAL_SERVER_ERROR, Message.CREATE_FAILED);
+
+    const data: ProductInput = req.body;
+    data.productImages = files.map((ele) => {
+      return ele.path.replace(/\\/g, '/');
+    });
+
+    await productService.createNewProduct(data);
+    console.log('data:', data);
+
+    res.send(
+      `<script> alert ("Successful creation"); window.location.replace('/admin/product/all') </script>`,
+    );
+  } catch (err) {
+    console.log('Error, createNewProduct:', err);
+
+    const message =
+      err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
+
+    res.send(
+      `<script> alert ("${message}"); window.location.replace('/admin/product/all') </script>`,
+    );
+  }
+};
+
+productController.updateChosenProduct = async (req: Request, res: Response) => {
+  try {
+    console.log('updateChosenProduct');
+    const id = req.params.id as string;
+    console.log('id:', id);
+
+    const result = await productService.updateChosenProduct(id, req.body);
+
+    res.status(HttpCode.OK).json({ data: result });
+  } catch (err) {
+    console.log('Error, updateChosenProduct:', err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
+
+export default productController;

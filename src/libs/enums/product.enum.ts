@@ -1,10 +1,9 @@
 export enum ProductCollection {
-  BED = 'BED',
+  BED = 'BED', ///
   ARMCHAIR = 'ARMCHAIR',
-  SOFA = 'SOFA',
-  DESK = ' DESK',
-  TABLE = 'TABLE',
-  CHAIR = 'CHAIR',
+  SOFA = 'SOFA', //
+  TABLE = 'TABLE', ///
+  CHAIR = 'CHAIR', ///
   WARDROBE = 'WARDROBE',
   DRAWERS = 'DRAWERS',
   '' = '',
@@ -21,6 +20,7 @@ export enum ProductCategory {
   KITCHEN = 'KITCHEN',
   OFFICE = 'OFFICE',
   KIDSROOM = 'KIDSROOM',
+  LIVINGROOM = 'LIVINGROOM',
 }
 
 export enum ProductStatus {
