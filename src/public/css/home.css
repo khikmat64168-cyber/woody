@@ -1,0 +1,55 @@
+.home-container {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden; /* chetga chiqqan zarrachalar kesiladi */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(-45deg, #efeeec, #7c4a12, #c38108, #2f2cec);
+}
+
+.home-container a {
+  text-decoration: none;
+  color: #000000;
+}
+
+.home-container .nav-item a {
+  color: hsl(38, 18%, 80%);
+}
+
+.home-container .nav-item a.disabled {
+  color: #a08a63;
+}
+
+.home-container .navigation-menu {
+  position: relative;
+  z-index: 10000; /* menyu zarrachalar ustida turadi */
+  margin-top: 40px;
+  color: #f4ead4;
+  font-size: 40px;
+  font-family: monospace;
+}
+
+/* Zarrachalar sahnasi — butun konteynerni qoplaydi, markazi = markaz */
+.home-container .particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Har bir zarracha (manbadagi `div` uslubi, faqat shu yerga bog'langan) */
+.home-container .particles .particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1em;
+  height: 1em;
+  margin: -0.5em 0 0 -0.5em;
+  font-size: clamp(3px, 2vw, 4px);
+  border-radius: 1em;
+  background-color: currentColor;
+  will-change: transform;
+}
+
+

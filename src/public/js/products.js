@@ -2,24 +2,19 @@ console.log('Products frontend javascript file');
 
 $(function () {
   /**
-   * ─── KOD TAHLILI ──────────────────────────────────────────────────
-   * product-collection (mahsulot turi) <select> o'zgarganda ishlaydi.
-   * DRINK tanlansa — Dish size bloki (#product-collection) yashiriladi
-   * va Drink litr bloki (#product-volume) ko'rsatiladi; boshqa tur
-   * tanlansa — teskari. MUHIM: handler funksiya .on('change', fn) ning
-   * IKKINCHI argumenti bo'lishi shart — aks holda hodisa tinglanmaydi.
-   * selectedValue nomi if ichida ham aynan shunday yozilishi kerak.
-   * ──────────────────────────────────────────────────────────────────
+   * productVolume kiritilganda productVolumeSize AVTOMAT hisoblanadi.
+   * Chegaralar schema pre-save hook bilan AYNAN bir xil:
+   *   v < 1    -> SMALL
+   *   1..2.5   -> AVERAGE
+   *   > 2.5    -> BIG
+   * (Haqiqiy qiymatni baza hook qayta hisoblaydi; bu — jonli preview.)
    */
-  $('.product-collection').on('change', function () {
-    const selectedValue = $('.product-collection').val();
-    if (selectedValue === 'DRINK') {
-      $('#product-collection').hide(); // Dish size yashiriladi
-      $('#product-volume').show(); // Drink litr ko'rsatiladi
-    } else {
-      $('#product-volume').hide(); // litr yashiriladi
-      $('#product-collection').show(); // size ko'rsatiladi
-    }
+  $('.product-volume').on('input', function () {
+    const v = parseFloat($(this).val()) || 0;
+    let size = 'SMALL';
+    if (v >= 1 && v <= 2.5) size = 'AVERAGE';
+    else if (v > 2.5) size = 'BIG';
+    $('.product-volume-size').val(size);
   });
 
   /**
@@ -102,7 +97,7 @@ function previewFilehandler(input, order) {
   if (!file) return;
 
   const fileType = file['type'];
-  const validImageType = ['image/jpg', 'image/jpeg', 'image/png', 'image/webp'];
+  const validImageType = ['image/jpg', 'image/jpeg', 'image/png'];
 
   if (!validImageType.includes(fileType)) {
     alert('Please , insert only jpeg , jpng ,png  ');

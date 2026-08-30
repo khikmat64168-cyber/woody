@@ -25,14 +25,14 @@ class ProductService {
 
   public async getProducts(inquery: ProductInquery): Promise<Product[]> {
     console.log('inquery:', inquery);
-    const match: T = { productStatus: ProductStatus.PROCESS };
+    const match: T = { productStatus: ProductStatus.PAUSE };
     if (inquery.productCollection)
       match.productCollection = inquery.productCollection;
     if (inquery.search) {
       match.productName = { $regex: inquery.search, $options: 'i' };
     }
     const sort: T =
-      inquery.order === 'fproductPrice'
+      inquery.order === 'productPrice'
         ? { [inquery.order]: 1 }
         : { [inquery.order]: -1 };
 
@@ -56,7 +56,7 @@ class ProductService {
     let result = await this.productModel
       .findOne({
         _id: productId,
-        productStatus: ProductStatus.PROCESS,
+        productStatus: ProductStatus.PAUSE,
       })
       .exec();
     if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);

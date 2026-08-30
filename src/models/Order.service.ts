@@ -29,6 +29,7 @@ class OrderService {
     input: OrderItemInput[],
   ): Promise<Order> {
     const clientId = shapeIntoMongooseObjectId(client._id);
+    console.log('createOrder input:', input);
     const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
       return accumulator + item.itemPrice * item.itemQuantity;
     }, 0);

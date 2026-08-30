@@ -9,6 +9,10 @@ import session from 'express-session';
 import ConnectMongoDb from 'connect-mongodb-session';
 import { T } from './libs/types/common';
 import cookieParser from 'cookie-parser';
+import dotenv from 'dotenv';
+dotenv.config(); //
+
+
 
 const MongoDBStore = ConnectMongoDb(session);
 const store = new MongoDBStore({
@@ -42,13 +46,15 @@ app.use(
 
 app.use(function (req, res, next) {
   const sessionInstance = req.session as T;
-  res.locals.client = sessionInstance.client;
+  res.locals.member = sessionInstance.client;
   next();
 });
 
 /** 3-VIEWS **/
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
+
+
 
 /** 4-ROUTERS **/
 app.use('/admin', routerAdmin);

@@ -1,11 +1,11 @@
 export enum ProductCollection {
   BED = 'BED', ///
-  ARMCHAIR = 'ARMCHAIR',
+  ARMCHAIR = 'ARMCHAIR',///
   SOFA = 'SOFA', //
   TABLE = 'TABLE', ///
   CHAIR = 'CHAIR', ///
-  WARDROBE = 'WARDROBE',
-  DRAWERS = 'DRAWERS',
+  WARDROBE = 'WARDROBE',///
+  DRAWERS = 'DRAWERS',//
   '' = '',
 }
 

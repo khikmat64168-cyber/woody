@@ -9,6 +9,7 @@ export interface Product {
   productName: string;
   productPrice: number;
   productLeftCount: number;
+  productVolume: number;
   productCategory: ProductCategory;
   productVolumeSize: ProductVolumeSize;
   productDesc?: string;
@@ -32,8 +33,9 @@ export interface ProductInput {
   productName: string;
   productPrice: number;
   productLeftCount: number;
+  productVolume: number;
   productCategory: ProductCategory;
-  productVolumeSize: ProductVolumeSize;
+  productVolumeSize?: ProductVolumeSize;
   productDesc?: string;
   productImages?: string[];
   productViews?: number;

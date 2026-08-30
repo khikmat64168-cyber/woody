@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Fon (To'q premium fon tabda ajralib turishi uchun) -->
+  <rect width="64" height="64" rx="16" fill="#1C1917"/>
+  
+  <!-- Kreslo Suyanchig'i -->
+  <path d="M22 24 C22 18, 42 18, 42 24 L42 36 C42 40, 22 40, 22 36 Z" fill="#FBF9F6"/>
+  
+  <!-- Yostiqcha (Accent Terracotta Rang) -->
+  <path d="M18 36 C18 34, 46 34, 46 36 L46 44 C46 46, 18 46, 18 44 Z" fill="#C86D51"/>
+  
+  <!-- Yon Tutqichlar -->
+  <path d="M15 30 C13 30, 13 42, 17 44" stroke="#FBF9F6" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M49 30 C51 30, 51 42, 47 44" stroke="#FBF9F6" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  
+  <!-- Oyoqlari -->
+  <path d="M22 46 L17 54" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+  <path d="M42 46 L47 54" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+</svg>

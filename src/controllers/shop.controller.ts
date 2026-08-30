@@ -119,6 +119,7 @@ shopController.processLogin = async (req: AdminRequest, res: Response) => {
     req.session.client = result;
 
     req.session.save(function () {
+      // res.status(200).json({ state: 'success', data: result });
       res.redirect('/admin/product/all');
     });
   } catch (err) {

@@ -72,6 +72,14 @@ const productSchema = new Schema(
   { timestamps: true },
 );
 
+productSchema.pre('save', function (next) {
+  const v = parseFloat(this.productVolume?.toString() ?? '0');
+  if (v < 1) this.productVolumeSize = ProductVolumeSize.SMALL;
+  else if (v <= 2.5) this.productVolumeSize = ProductVolumeSize.AVERAGE;
+  else this.productVolumeSize = ProductVolumeSize.BIG;
+  next();
+});
+
 productSchema.index(
   { productName: 1, productSize: 1, productVolume: 1, productVolumeSize: 1 },
   { unique: true },

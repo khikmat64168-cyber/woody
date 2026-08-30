@@ -49,7 +49,6 @@ const clientSchema = new Schema(
     },
     clientBirth: {
       type: Date,
-      required: true,
     },
   },
   { timestamps: true },

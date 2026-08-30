@@ -1,9 +1,5 @@
 import Errors, { HttpCode, Message } from '../libs/types/Errors';
-
-// The ../libs/types/view file is not a module in some setups. Use local
-// fallback types to avoid TS import errors while keeping signatures.
-type View = any;
-type ViewInput = any;
+import { View, ViewInput } from '../libs/types/view';
 import ViewModel from '../schema/View.model';
 
 class ViewService {
