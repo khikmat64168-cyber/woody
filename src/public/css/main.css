@@ -6,3 +6,48 @@ body {
   width: 100%;
   background-image: -moz-linear-gradient();
 }
+
+/* ============================================================
+   MODERN UI POLISH — global (barcha sahifalarga taalluqli)
+   Ramka (border), yumaloq burchak va yumshoq soya qo'shadi.
+   Faqat main.css o'zgardi; boshqa CSS fayllarга tegilmagan.
+   ============================================================ */
+
+/* Kartochka ramkasi: jadval/forma ortidagi "board" konteyner */
+.board {
+  background: rgba(28, 25, 23, 0.55);
+  border: 1px solid rgba(157, 97, 23, 0.28);
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+
+/* Jadvallarni yumaloq va ramkali qilish */
+.table {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e7e0d5;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* Jadval sarlavhasi — iliq (amber) ohang */
+.table thead th {
+  background: #f4ede1;
+  color: #6b4f2a;
+  border-bottom: 2px solid #e7d9c2;
+  font-weight: 600;
+}
+
+/* Kataklar orasidagi yumshoq ajratuvchi chiziqlar */
+.table td,
+.table th {
+  border-color: #efe9df;
+}
+
+/* Tugmalarni yumaloqroq qilish */
+.btn {
+  border-radius: 10px;
+}

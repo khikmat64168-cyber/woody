@@ -35,6 +35,7 @@
             <thead class="thead-light">
               <tr class="thead-light">
                 <th scope="col">T/r</th>
+                <th scope="col">Image</th>
                 <th scope="col">Product Name</th>
                 <th scope="col">Product Type</th>
                 <th scope="col">Product Volume</th>
@@ -47,6 +48,13 @@
               <% products.map(function(value, key) {%> 
               <tbody style="background: white">
               <td><%= key + 1 %></td>
+              <td>
+                <% if (value.productImages && value.productImages.length) { %>
+                  <img src="/<%= value.productImages[0] %>" alt="<%= value.productName %>" style="width: 56px; height: 56px; object-fit: cover; border-radius: 8px;" />
+                <% } else { %>
+                  <img src="/img/uploads.svg" alt="no image" style="width: 56px; height: 56px; object-fit: contain; opacity: 0.4;" />
+                <% } %>
+              </td>
               <td><%= value.productName %></td>
               <td><%= value.productCollection %></td>
               <td><%= value.productVolume %></td>

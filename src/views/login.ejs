@@ -3,43 +3,52 @@
 <link rel="stylesheet" type="text/css" href="/css/login.css" />
 
 <body>
-  <form class="login-container" action="/admin/login" METHOD="POST">
-    <div class="login-frame">
-      <div class="login-top">
-        <span>Enter</span>
-        <div>Go back <a href="/admin" style="color: #674206">Home</a></div>
-        <p>
-          Not registered yet?
-          <a href="/admin/signup" style="color: #abba4c">Signup</a>
-        </p>
-      </div>
-      <div class="login-input-frame">
-        <div class="login-input-container">
-          <label>Shop *</label>
-          <input
-            type="text"
-            name="clientNick"
-            class="member-nick"
-            placeholder="Username"
-            value=""
-            required
-          />
-        </div>
-        <div class="login-input-container">
-          <label>Password *</label>
-          <input
-            type="password"
-            name="clientPassword"
-            class="member-password"
-            placeholder="Password"
-            value=""
-            required
-          />
+  <div class="login-container">
+    <form class="login-frame" action="/admin/login" METHOD="POST">
+      <div class="login-image-panel">
+        <span class="login-badge">WOODY HOME</span>
+        <div class="login-image-text">
+          <h3>Welcome Back.</h3>
+          <p>Sign in to manage your Woody Home storefront.</p>
         </div>
       </div>
-      <button class="login-btn btn" name="login" type="submit">Login</button>
-    </div>
-  </form>
+      <div class="login-content">
+        <div class="login-top">
+          <span>Enter</span>
+          <div>Go back <a href="/admin">Home</a></div>
+          <p>
+            Not registered yet?
+            <a href="/admin/signup">Signup</a>
+          </p>
+        </div>
+        <div class="login-input-frame">
+          <div class="login-input-container">
+            <label>Shop *</label>
+            <input
+              type="text"
+              name="clientNick"
+              class="member-nick"
+              placeholder="Username"
+              value=""
+              required
+            />
+          </div>
+          <div class="login-input-container">
+            <label>Password *</label>
+            <input
+              type="password"
+              name="clientPassword"
+              class="member-password"
+              placeholder="Password"
+              value=""
+              required
+            />
+          </div>
+        </div>
+        <button class="login-btn btn" name="login" type="submit">Login</button>
+      </div>
+    </form>
+  </div>
 </body>
 
 <%- include('includes/footer') %>

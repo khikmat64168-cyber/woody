@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" width="100%" height="100%">
+  <defs>
+    <!-- Premium Muted Copper / Antique Bronze Gradient -->
+    <!-- Ham oq (Light mode), ham to'q (Dark mode) orqafonda ideal ko'rinadi -->
+    <linearGradient id="luxWoodGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A373" />
+      <stop offset="45%" stop-color="#C28D5A" />
+      <stop offset="100%" stop-color="#9C6644" />
+    </linearGradient>
+    
+    <!-- Yengil matviy tekstura beruvchi nozik yumshoq soya -->
+    <filter id="subtleLuxGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#5C3D2E" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#subtleLuxGlow)">
+    <!-- OVAL / SPIRAL ORGANIC WOOD EMBLEM (Klassik tola spilali) -->
+    <g transform="translate(175, 8)">
+      <!-- Oval karkas -->
+      <path d="M 50,5 
+               C 82,5 96,25 96,60 
+               C 96,95 82,115 50,115 
+               C 18,115 4,95 4,60 
+               C 4,25 18,5 50,5 Z" 
+            fill="none" 
+            stroke="url(#luxWoodGradient)" 
+            stroke-width="3" 
+            stroke-linecap="round"/>
+
+      <!-- Ichki organik tola chiziqlari va markaziy spiral -->
+      <path d="M 50,115 C 45,90 35,70 20,50 C 12,40 8,28 15,18 C 22,8 38,10 50,18 C 65,28 75,45 75,65 C 75,85 62,100 48,100 C 32,100 22,88 22,70 C 22,54 34,42 48,42 C 60,42 68,52 66,64 C 64,74 54,80 46,78 C 40,76 38,68 42,62 C 45,58 52,58 54,62" 
+            fill="none" 
+            stroke="url(#luxWoodGradient)" 
+            stroke-width="2.6" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"/>
+
+      <!-- Pastki chap tola shoxlanishi -->
+      <path d="M 28,105 C 18,90 12,72 14,55" 
+            fill="none" 
+            stroke="url(#luxWoodGradient)" 
+            stroke-width="2.2" 
+            stroke-linecap="round"/>
+
+      <!-- Yuqori o'ng tola chizig'i -->
+      <path d="M 68,15 C 80,30 86,50 83,72" 
+            fill="none" 
+            stroke="url(#luxWoodGradient)" 
+            stroke-width="2.2" 
+            stroke-linecap="round"/>
+    </g>
+
+    <!-- WOODY HOME YOZUVLARI (Muvozanatli shrift va masofalar) -->
+    <!-- WOODY -->
+    <text x="12" y="56" 
+          font-family="'Montserrat', 'Cinzel', 'Playfair Display', serif" 
+          font-size="29" 
+          font-weight="600" 
+          letter-spacing="5.5" 
+          fill="url(#luxWoodGradient)">
+      WOODY
+    </text>
+
+    <!-- HOME -->
+    <text x="13" y="88" 
+          font-family="'Montserrat', 'Cinzel', 'Playfair Display', serif" 
+          font-size="21" 
+          font-weight="400" 
+          letter-spacing="12" 
+          fill="url(#luxWoodGradient)">
+      HOME
+    </text>
+  </g>
+</svg>
