@@ -31,6 +31,100 @@
   font-family: monospace;
 }
 
+/* Bosh yozuv (hero) — konteyner markazida, zarrachalar ustida */
+.home-container .home-hero {
+  position: relative;
+  z-index: 10;
+  margin: auto 0;
+  padding: 44px 56px;
+  max-width: 680px;
+  text-align: center;
+  background: rgba(18, 16, 14, 0.42);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: 28px;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.home-container .hero-eyebrow {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #f59e0b;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.home-container .hero-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #f8f5f0;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.home-container .hero-title .dot {
+  color: #d97706;
+}
+
+.home-container .hero-subtitle {
+  margin: 16px auto 0;
+  max-width: 460px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e7e1d8;
+}
+
+.home-container .hero-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.home-container .hero-btn {
+  padding: 12px 30px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.home-container .hero-btn.primary {
+  background: linear-gradient(to right, #d97706, #f59e0b);
+  color: #1c1917 !important;
+  box-shadow: 0 12px 24px -12px rgba(217, 119, 6, 0.7);
+}
+
+.home-container .hero-btn.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 235, 212, 0.35);
+  color: #f4ead4 !important;
+}
+
+.home-container .hero-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+@media (max-width: 600px) {
+  .home-container .home-hero {
+    padding: 32px 24px;
+    max-width: 90%;
+  }
+  .home-container .hero-title {
+    font-size: 38px;
+  }
+}
+
 /* Zarrachalar sahnasi — butun konteynerni qoplaydi, markazi = markaz */
 .home-container .particles {
   position: absolute;

@@ -1,22 +1,32 @@
 console.log('Products frontend javascript file');
 
-$(function () {
-  /**
-   * productVolume kiritilganda productVolumeSize AVTOMAT hisoblanadi.
-   * Chegaralar schema pre-save hook bilan AYNAN bir xil:
-   *   v < 1    -> SMALL
-   *   1..2.5   -> AVERAGE
-   *   > 2.5    -> BIG
-   * (Haqiqiy qiymatni baza hook qayta hisoblaydi; bu — jonli preview.)
-   */
-  $('.product-volume').on('input', function () {
-    const v = parseFloat($(this).val()) || 0;
-    let size = 'SMALL';
-    if (v >= 1 && v <= 2.5) size = 'AVERAGE';
-    else if (v > 2.5) size = 'BIG';
-    $('.product-volume-size').val(size);
-  });
+/**
+ * productVolume kiritilganda productVolumeSize AVTOMAT hisoblanadi.
+ * Chegaralar schema pre-save hook bilan AYNAN bir xil:
+ *   v < 1    -> SMALL
+ *   1..2.5   -> AVERAGE
+ *   > 2.5    -> BIG
+ * (Haqiqiy qiymatni baza hook qayta hisoblaydi; bu — jonli preview.)
+ *
+ * MUHIM: bu blok ATAYIN jQuery'siz (sof JS) yozilgan. Ilgari u
+ * $(function(){...}) ichida edi va jQuery CDN yuklanmasa jimgina
+ * ishlamay qolar edi. addEventListener CDN holatidan qat'i nazar ishlaydi.
+ */
+document.addEventListener('DOMContentLoaded', function () {
+  const volInput = document.querySelector('.product-volume');
+  const sizeInput = document.querySelector('.product-volume-size');
+  if (volInput && sizeInput) {
+    volInput.addEventListener('input', function () {
+      const v = parseFloat(this.value) || 0;
+      let size = 'SMALL';
+      if (v >= 1 && v <= 2.5) size = 'AVERAGE';
+      else if (v > 2.5) size = 'BIG';
+      sizeInput.value = size;
+    });
+  }
+});
 
+$(function () {
   /**
    * ─── KOD TAHLILI ──────────────────────────────────────────────────
    * "New Product" tugmasi (#process-btn) bosilganda forma
