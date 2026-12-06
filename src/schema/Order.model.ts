@@ -19,4 +19,6 @@ const orderSchema = new Schema(
   { timestamps: true, collection: 'orders' },
 );
 
-export default mongoose.model('Order', orderSchema);
+// model<any>: servislar qo'lda yozilgan interfeyslarni (Client, Product...) qaytaradi;
+// mongoose 6.4+ ning sxemadan chiqargan tiplari ularga mos emas.
+export default mongoose.model<any>('Order', orderSchema);

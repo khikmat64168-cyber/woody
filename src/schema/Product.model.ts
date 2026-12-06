@@ -85,4 +85,6 @@ productSchema.index(
   { unique: true },
 );
 
-export default mongoose.model('Product', productSchema);
+// model<any>: servislar qo'lda yozilgan interfeyslarni (Client, Product...) qaytaradi;
+// mongoose 6.4+ ning sxemadan chiqargan tiplari ularga mos emas.
+export default mongoose.model<any>('Product', productSchema);

@@ -22,4 +22,6 @@ const viewSchema = new Schema(
   { timestamps: true },
 );
 
-export default mongoose.model('View', viewSchema);
+// model<any>: servislar qo'lda yozilgan interfeyslarni (Client, Product...) qaytaradi;
+// mongoose 6.4+ ning sxemadan chiqargan tiplari ularga mos emas.
+export default mongoose.model<any>('View', viewSchema);

@@ -1,0 +1,35 @@
+# VM'da /opt/woody/docker-compose.yml sifatida turadi.
+# IMAGE_TAG ni deploy.sh beradi (commit SHA). .env faqat serverda (chmod 600).
+services:
+  app:
+    image: ghcr.io/khikmat64168-cyber/woody:${IMAGE_TAG:-latest}
+    container_name: woody-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3005"
+    # Faqat 127.0.0.1: tashqaridan konteynerga to'g'ridan-to'g'ri kirib bo'lmaydi,
+    # hamma trafik Nginx orqali o'tadi. (Diqqat: Docker 0.0.0.0 ga publish qilsa
+    # ufw qoidalarini chetlab o'tadi — shuning uchun localhost'ga bog'langan.)
+    ports:
+      - "127.0.0.1:3005:3005"
+    volumes:
+      - uploads:/app/uploads
+    mem_limit: 400m
+    # Root fayl tizimi faqat o'qish uchun; yozish faqat uploads volume va /tmp'ga
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  uploads:

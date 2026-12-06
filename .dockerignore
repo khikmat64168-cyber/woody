@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+.git
+.github
+.claude
+.DS_Store
+**/.DS_Store
+*.log
+Dockerfile
+docker-compose*.yml
+deploy
+test
+DEPLOY.md

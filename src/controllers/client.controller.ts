@@ -10,7 +10,7 @@ import {
 import ClientService from '../models/Clients.Service';
 import Errors, { HttpCode, Message } from '../libs/types/Errors';
 import AuthService from '../models/Auth.service';
-import { AUTH_TIMER } from '../libs/types/config';
+import { accessTokenCookieOptions } from '../libs/types/config';
 
 const clientService = new ClientService();
 const authService = new AuthService();
@@ -37,10 +37,7 @@ clientController.signup = async (req: Request, res: Response) => {
       result: Client = await clientService.signUp(input),
       token = await authService.createToken(result);
 
-    res.cookie('accessToken', token, {
-      maxAge: AUTH_TIMER * 3600 * 1000,
-      httpOnly: false,
-    });
+    res.cookie('accessToken', token, accessTokenCookieOptions());
 
     res.status(HttpCode.OK).json({ client: result, accessToken: token });
   } catch (err) {
@@ -58,10 +55,7 @@ clientController.login = async (req: Request, res: Response) => {
       result = await clientService.login(input),
       token = await authService.createToken(result);
 
-    res.cookie('accessToken', token, {
-      maxAge: AUTH_TIMER * 3600 * 1000,
-      httpOnly: false,
-    });
+    res.cookie('accessToken', token, accessTokenCookieOptions());
 
     res.status(HttpCode.CREATED).json({ client: result, accessToken: token });
   } catch (err) {
@@ -75,7 +69,7 @@ clientController.login = async (req: Request, res: Response) => {
 clientController.logout = (req: ExtendedRequest, res: Response) => {
   try {
     console.log('logout');
-    res.cookie('accessToken', null, { maxAge: 0, httpOnly: true });
+    res.cookie('accessToken', null, { ...accessTokenCookieOptions(), maxAge: 0 });
     res.status(HttpCode.OK).json({ logout: true });
   } catch (err) {
     console.log('Error, logout:', err);
